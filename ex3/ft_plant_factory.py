@@ -4,20 +4,20 @@ class Plant:
                  age: int, growth_speed: int):
         self.name = name
         self.height = height
-        self.age = age
+        self.p_age = age
         self.growth_speed = growth_speed
 
-    def show(self):
+    def show(self) -> None:
         capitalized = self.name.capitalize()
-        print(f"{capitalized}: {self.height / 10}cm, {self.age} days old")
+        print(f"{capitalized}: {self.height / 10}cm, {self.p_age} days old")
 
-    def grow(self):
+    def grow(self) -> None:
         i: int = 1
         starting_height: int = self.height
         while i < 8:
-            daycount: str = f"{self.age} days old"
+            daycount: str = f"{self.p_age} days old"
             print(f"=== Day {i} ===")
-            self.age += 1
+            self.p_age += 1
             self.height += self.growth_speed
             cur_height: float = self.height / 10
             template = f"{self.name.capitalize()}: {cur_height}cm, {daycount}"
@@ -28,11 +28,11 @@ class Plant:
 
 
 class PlantFactory:
-    def __init__(self):
+    def __init__(self) -> None:
         pass
 
     def create_plant(self, name: str, age: int, base_height: int,
-                     growth_speed: int):
+                     growth_speed: int) -> Plant:
         return Plant(name, base_height, age, growth_speed)
 
 

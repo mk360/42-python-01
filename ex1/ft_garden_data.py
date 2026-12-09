@@ -4,11 +4,15 @@ class Plant:
         self.height = height
         self.age = age
 
-    def show(self):
-        print(f"{self.name}: {self.height / 10}cm, {self.age} days old")
+    def show(self) -> None:
+        print(f"{self.name}: {int(self.height / 10)}cm, {self.age} days old")
 
 
 if __name__ == "__main__":
     plant = Plant("Rose", 250, 30)
     print("=== Garden Plant Registry ===")
     plant.show()
+    sunflower = Plant("Sunflower", 100, 2)
+    sunflower.show()
+    cactus = Plant("Cactus", 680, 24)
+    cactus.show()
