@@ -38,9 +38,9 @@ class PlantFactory:
 
 if __name__ == "__main__":
     rose: Plant = Plant("rose", 250, 30, 4)
-    oak: Plant = Plant("oak", 4500, 360, 1)
-    cactus: Plant = Plant("cactus", 250, 30, 4)
-    sunflower: Plant = Plant("sunflower", 800, 2, 10)
+    oak: Plant = Plant("oak", 2000, 365, 1)
+    cactus: Plant = Plant("cactus", 50, 90, 4)
+    sunflower: Plant = Plant("sunflower", 800, 45, 10)
     fern: Plant = Plant("fern", 150, 120, 8)
     print("=== Plant Factory Output ===")
     print("Created: ", end="")

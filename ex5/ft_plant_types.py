@@ -4,7 +4,7 @@ class Plant:
         self._name = name
         self._age = age
         self._height = height
-        self._growth = 5
+        self._growth = 21
 
     def show(self) -> None:
         capitalized = self._name.capitalize()
@@ -14,7 +14,6 @@ class Plant:
         i: int = 1
         starting_height: int = self._height
         while i < days:
-            self._age += 1
             self._height += self._growth
             i += 1
         total_growth: int = self._height - starting_height
@@ -32,7 +31,7 @@ class Flower(Plant):
 
     def show(self) -> None:
         super().show()
-        print(f" Color: {self._color.capitalize()}")
+        print(f" Color: {self._color}")
         if self._bloomed:
             print(f"{self._name.capitalize()} is blooming beautifully!")
         else:
@@ -55,7 +54,9 @@ class Tree(Plant):
         print(f"Trunk diameter: {self._trunk_diam / 10}cm")
 
     def produce_shade(self) -> None:
-        shade_template = f"{self._shade_h}cm long and {self._shade_w}cm wide."
+        shade_h = self._shade_h / 10
+        shade_w = self._shade_w / 10
+        shade_template = f"{shade_h}cm long and {shade_w}cm wide."
         capitalized = self._name.capitalize()
         print(f"Tree {capitalized} now produces a shade of {shade_template}")
 
@@ -86,12 +87,12 @@ if __name__ == "__main__":
     rose.show()
     print("")
     print("=== Tree")
-    tree = Tree("oak", 2000, 80, 40, 5, 8)
+    tree = Tree("oak", 2000, 365, 50, 2000, 50)
     tree.show()
     tree.produce_shade()
     print("")
     print("=== Vegetable")
-    tomato = Vegetable("tomato", 10, 50, "april")
+    tomato = Vegetable("tomato", 50, 10, "april")
     tomato.show()
     tomato.grow(20)
     tomato.age(20)

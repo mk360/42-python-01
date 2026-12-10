@@ -15,19 +15,19 @@ class CallsTracker:
 
 class Plant:
     # everything measured in millimeters
-    def __init__(self, name: str, height: int, age: int) -> None:
+    def __init__(self, name: str = "Unknown Plant",
+                 height: int = 0, age: int = 0) -> None:
         self._name = name
         self._age = age
         self._height = height
         self._growth = 5
         self._stats = CallsTracker()
 
-
     def display_stats(self) -> None:
-            grow_str = f"{self._stats.grow_calls} grow"
-            age_str = f"{self._stats.age_calls} age"
-            show_str = f"{self._stats.show_calls} show"
-            print(f"Stats: {grow_str}, {age_str}, {show_str}")
+        grow_str = f"{self._stats.grow_calls} grow"
+        age_str = f"{self._stats.age_calls} age"
+        show_str = f"{self._stats.show_calls} show"
+        print(f"Stats: {grow_str}, {age_str}, {show_str}")
 
     def show(self) -> None:
         capitalized = self._name.capitalize()
@@ -49,14 +49,13 @@ class Plant:
         self._age += days
         self._stats.track("age")
 
-
     @staticmethod
     def check_age(age: int) -> None:
         print(f"Is {age} days more than a year? -> {age > 365}")
 
 
 class Flower(Plant):
-    def __init__(self, name: str, age: int, height: int, color: str) -> None:
+    def __init__(self, name: str, height: int, age: int, color: str) -> None:
         super().__init__(name, age, height)
         self.color = color
         self._bloomed = False
@@ -73,17 +72,22 @@ class Flower(Plant):
     def bloom(self) -> None:
         self._bloomed = True
 
+
 class TreeCallTracker(CallsTracker):
     def __init__(self) -> None:
         super().__init__()
         self.shade_calls = 0
+
     def track(self, call_type: str) -> None:
         if call_type == "shade":
             self.shade_calls += 1
         else:
             super().track(call_type)
 
+
 class Tree(Plant):
+    _stats: TreeCallTracker
+
     def __init__(self, name: str, age: int, height: int,
                  trunk_diam: int, shade_h: int, shade_w: int):
         super().__init__(name, age, height)
@@ -126,6 +130,7 @@ class Seed(Flower):
 def display_plant_stats(plant: Plant) -> None:
     plant.display_stats()
 
+
 if __name__ == "__main__":
     print("=== Garden statistics ===")
     print("=== Check year-old")
@@ -133,7 +138,7 @@ if __name__ == "__main__":
     Plant.check_age(400)
     Plant.check_age(23)
     print("=== Flower")
-    rose = Flower("rose", 10, 150, "blue")
+    rose = Flower("rose", 150, 10, "blue")
     rose.show()
     display_plant_stats(rose)
     rose.grow(24)
@@ -141,7 +146,10 @@ if __name__ == "__main__":
     rose.show()
     display_plant_stats(rose)
     print("=== Tree")
-    oak = Tree("oak", 40, 1800, 80, 100, 200)
+    oak = Tree("oak", 1800, 40, 80, 100, 200)
     oak.show()
     display_plant_stats(oak)
     oak.produce_shade()
+    anonymous = Plant()
+    anonymous.show()
+    display_plant_stats(anonymous)

@@ -47,12 +47,12 @@ class Plant:
 
 if __name__ == "__main__":
     print("== Garden Security System ==")
-    rose = Plant("rose", 280, 10, 4)
+    rose = Plant("rose", 150, 10, 4)
     print("Plant created: ", end="")
     rose.show()
     print("")
-    rose.set_height(600)
-    rose.set_age(40)
+    rose.set_height(250)
+    rose.set_age(30)
     print("")
     rose.set_height(-400)
     rose.set_age(-2)

@@ -31,7 +31,7 @@ class Plant:
 
 
 if __name__ == "__main__":
-    rose = Plant("rose", 120, 24, 2)
+    rose = Plant("rose", 250, 30, 8)
     print("=== Garden Plant Growth ===")
     rose.show()
     rose.grow()
